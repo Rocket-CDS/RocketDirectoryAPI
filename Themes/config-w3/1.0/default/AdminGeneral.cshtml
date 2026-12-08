@@ -1,4 +1,4 @@
-@inherits RocketDirectoryAPI.Components.RocketDirectoryAPITokens<Simplisity.SimplisityRazor>
+﻿@inherits RocketDirectoryAPI.Components.RocketDirectoryAPITokens<Simplisity.SimplisityRazor>
 @using DNNrocketAPI.Components;
 @using RocketDirectoryAPI.Components;
 @AssignDataModel(Model)
@@ -27,7 +27,7 @@
 </div>
 <div class=" w3-row w3-padding">
     <label>@ResourceKey("RC.name")</label>&nbsp;@EditFlag(sessionParams)
-    @TextBox(info, articleData.NameXPath, " class='w3-input w3-border' autocomplete='off' ", "", true, 0)
+    @TextBox(info, articleData.NameXPath, " class='w3-input w3-border' autocomplete='off' maxlength='150'  ", "", true, 0)
 </div>
 <div class=" w3-display-container w3-padding">
     <div class=" w3-row">
@@ -36,7 +36,7 @@
             @ChatGPT("articlesummary", "articlename") &nbsp;@DeepL("articlesummary", "articlesummary", sessionParams.CultureCodeEdit)
         </span>
     </div>
-    @TextArea(info, articleData.SummaryXPath, " class='w3-input w3-border' rows='8' autocomplete='off' ", "", true, 0)
+    @TextArea(info, articleData.SummaryXPath, " class='w3-input w3-border' rows='8' autocomplete='off' maxlength='300'  ", "", true, 0)
 </div>
 <div class=" w3-row w3-padding">
     @RenderTemplate("AdminExtra.cshtml", appTheme, Model, true)
