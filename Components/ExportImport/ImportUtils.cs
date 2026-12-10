@@ -64,7 +64,7 @@ namespace RocketDirectoryAPI.Components
                     if (sRec.TypeCode == systemKey + "CATALOGSETTINGS" || sRec.TypeCode == systemKey + "PortalCatalog") // do not do languages. (not need)
                     {
                         // Overwrite Settings, if they exist.
-                        var sql2 = "select ItemId from {databaseOwner}[{objectQualifier}" + _tableName + "] where portalid = " + portalId + " and Typecode = '" + sRec.TypeCode + "' for xml raw ";
+                        var sql2 = "select ItemId from {databaseOwner}[{objectQualifier}" + _tableName + "] where portalid = " + portalId + " and Typecode = '" + sRec.TypeCode.Replace("'", "''") + "' for xml raw ";
                         var rows = objCtrl.ExecSql(sql2);
                         var rowsRec = new SimplisityRecord();
                         rowsRec.XMLData = "<genxml><rows>" + rows + "</rows></genxml>";

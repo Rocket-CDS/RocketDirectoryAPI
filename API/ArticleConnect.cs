@@ -35,7 +35,9 @@ namespace RocketDirectoryAPI.API
             {
                 if (l != articleData.CultureCode)
                 {
-                    var sqlCmd = "SELECT [ItemId],[PortalId],[ModuleId],[TypeCode],[XMLData],[GUIDKey],[ModifiedDate],[TextData],[XrefItemId],[ParentItemId],[Lang],[UserId],[SortOrder] FROM {databaseOwner}[{objectQualifier}RocketDirectoryAPI] where ParentItemId = " + articleData.ArticleId + " and  TypeCode = '" + articleData.Info.TypeCode + "LANG' and lang = '" + l + "'";
+                    var safeTypeCode = articleData.Info.TypeCode.Replace("'", "''");
+                    var safeLang = l.Replace("'", "''");
+                    var sqlCmd = "SELECT [ItemId],[PortalId],[ModuleId],[TypeCode],[XMLData],[GUIDKey],[ModifiedDate],[TextData],[XrefItemId],[ParentItemId],[Lang],[UserId],[SortOrder] FROM {databaseOwner}[{objectQualifier}RocketDirectoryAPI] where ParentItemId = " + articleData.ArticleId + " and  TypeCode = '" + safeTypeCode + "LANG' and lang = '" + safeLang + "'";
                     var sqlRtn = objCtrl.ExecSqlList(sqlCmd);
                     if (sqlRtn.Count == 0)
                     {

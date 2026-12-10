@@ -40,7 +40,7 @@ namespace RocketDirectoryAPI.Components
         public void Populate()
         {
             var filter = "";
-            if (_searchText != "") filter = " and [XMLData].value('(genxml/lang/genxml/textbox/name)[1]','nvarchar(max)') like '%" + _searchText + "%' ";
+            if (_searchText != "") filter = " and [XMLData].value('(genxml/lang/genxml/textbox/name)[1]','nvarchar(max)') like '%" + _searchText.Replace("'", "''") + "%' ";
             DataList = (List<SimplisityInfo>)CacheUtils.GetCache(_cachekey + "SimplisityInfo", _systemKey + PortalId);
             _propertyList = (List<PropertyLimpet>)CacheUtils.GetCache(_cachekey + "PropertyLimpet", _systemKey + PortalId);
             if (DataList == null || _propertyList == null || filter != "")
