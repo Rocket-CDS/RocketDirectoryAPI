@@ -26,14 +26,6 @@
 
                 <div class="w3-display-container w3-padding w3-card">
                     <div class="w3-row">
-                        <div class="w3-col m6">
-                            @CheckBox(linkInfo, "genxml/checkbox/blank" + fieldId, "&nbsp;" + ResourceKey("DNNrocket.blank").ToString(), " class='w3-check' ", false, false, linkLP)
-                        </div>
-                        <div class="w3-col m6">
-                            @CheckBox(linkInfo, "genxml/checkbox/hide" + fieldId, "&nbsp;" + ResourceKey("DNNrocket.hidelink").ToString(), " class='w3-check' ", false, false, linkLP)
-                        </div>
-                    </div>
-                    <div class="w3-row">
                         <div class="w3-col m12">
                             <label>@ResourceKey("DNNrocket.text")</label>&nbsp;@EditFlag(sessionParams)
                             @TextBox(linkInfo, "genxml/lang/genxml/textbox/name" + fieldId, " class='w3-input w3-border' autocomplete='off'", "", true, linkLP)
@@ -56,7 +48,18 @@
                             @TextBox(linkInfo, "genxml/textbox/externallink" + fieldId, " class='w3-input w3-border' autocomplete='off'", "", true, linkLP)
                         </div>
                     </div>
-                    <div class="simplisity_removelistitem w3-display-topright" s-removelist=".linklist" s-recylebin="linklistbin" style="cursor: pointer;">
+                    <div class="w3-row">
+                        <div class="w3-col m6">
+                            @CheckBox(linkInfo, "genxml/checkbox/blank" + fieldId, "&nbsp;" + ResourceKey("DNNrocket.blank").ToString(), " class='w3-check' ", false, false, linkLP)
+                        </div>
+                        <div class="w3-col m6">
+                            @CheckBox(linkInfo, "genxml/checkbox/hide" + fieldId, "&nbsp;" + ResourceKey("DNNrocket.hidelink").ToString(), " class='w3-check' ", false, false, linkLP)
+                        </div>
+                    </div>
+                    <div class="w3-display-topright">
+                        <span class="w3-button drag_handle" style="width:40px;height:40px;padding:8px 0;cursor:grab;"><span class="material-icons">drag_indicator</span></span>
+                    </div>
+                    <div class="w3-button simplisity_removelistitem w3-display-bottomright" s-removelist=".linklist" s-recylebin="linklistbin" style="width:40px;height:40px;padding:8px 0;">
                         @ButtonIcon(ButtonTypes.remove)
                     </div>
                 </div>
@@ -70,7 +73,14 @@
 
 <script>
     $(document).ready(function () {
-        $("#linklistdata").sortable();
+        $("#linklistdata").sortable({
+            handle: '.drag_handle',
+            appendTo: 'body',
+            helper: function (event, item) {
+                return item.clone().width(item.width());
+            },
+            forcePlaceholderSize: true
+        });
         $("#linklistdata").disableSelection();
 
         $('.linktypeclick').unbind('click');

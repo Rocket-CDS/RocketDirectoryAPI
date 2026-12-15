@@ -21,7 +21,10 @@
                 @SortableListIndex(docInfo, articledocumentsLP)
 
                 <div class="w3-display-container w3-card">
-                    <span onclick="" class="w3-button w3-display-topright simplisity_removelistitem" s-removelist=".documentlist" s-recylebin="documentlistbin">
+                    <div class="w3-display-topright">
+                        <span class="w3-button drag_handle" style="width:40px;height:40px;padding:8px 0;cursor:grab;"><span class="material-icons">drag_indicator</span></span>
+                    </div>
+                    <span onclick="" class="w3-button w3-display-bottomright simplisity_removelistitem" s-removelist=".documentlist" s-recylebin="documentlistbin" style="width:40px;height:40px;padding:8px 0;">
                         @ButtonIcon(ButtonTypes.remove)
                     </span>
                     <div class="w3-row">
@@ -80,7 +83,14 @@
 
 <script>
     $(document).ready(function () {
-        $("#documentlistdata").sortable();
+        $("#documentlistdata").sortable({
+            handle: '.drag_handle',
+            appendTo: 'body',
+            helper: function (event, item) {
+                return item.clone().width(item.width());
+            },
+            forcePlaceholderSize: true
+        });
         $("#documentlistdata").disableSelection();
     });
 
