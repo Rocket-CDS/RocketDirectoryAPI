@@ -390,33 +390,35 @@
 		  <cmd>rocketdirectoryapi_selectappthemeproject</cmd>
 		  <action>true</action>
 	  </command>
-	  <command>
-		  <cmd>rocketdirectoryapi_addreview</cmd>
-		  <action>false</action>
-	  </command>
-	  <command>
-		  <cmd>rocketdirectoryapi_exportmodule</cmd>
-		  <action>false</action>
-	  </command>
-	  <command>
-		  <cmd>rocketdirectoryapi_importmodule</cmd>
-		  <action>false</action>
-	  </command>
+		<command>
+			<cmd>rocketdirectoryapi_exportmodule</cmd>
+			<action>true</action>
+		</command>
+		<command>
+			<cmd>rocketdirectoryapi_importmodule</cmd>
+			<action>true</action>
+		</command>
 		<command>
 			<cmd>rocketdirectoryapi_exportdata</cmd>
-			<action>false</action>
+			<action>true</action>
 		</command>
 		<command>
 			<cmd>rocketdirectoryapi_importdata</cmd>
-			<action>false</action>
-		</command>		
+			<action>true</action>
+		</command>
+
+
+		<command>
+		  <cmd>rocketdirectoryapi_addreview</cmd>
+		  <action>false</action>
+	  </command>
 		<command>
 		  <cmd>rocketdirectoryapi_rss</cmd>
 		  <action>false</action>
 	  </command>
 		<command>
 			<cmd>rocketdirectoryapi_copylanguage</cmd>
-			<action>false</action>
+			<action>true</action>
 		</command>
 
 
